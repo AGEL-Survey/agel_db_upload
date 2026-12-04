@@ -1,0 +1,32 @@
+# Configuration
+
+All tools read settings from environment variables, loaded from a file in the **folder you run the command from**: `.env`, or `hst_upload.env`. Use `--env-file PATH` to point elsewhere (HST tools).
+
+```bash
+cp example.env .env
+```
+then edit `.env`. Never commit it (it is git-ignored).
+
+## Create an Airtable token
+
+1. Airtable → Developer hub → *Personal access tokens* → **Create token**.
+2. Scopes: `data.records:read` and `data.records:write`.
+3. Restrict it to the one base you need.
+4. Copy the `pat...` value into `AIRTABLE_PAT`.
+
+`AIRTABLE_BASE_ID` is the `app...` part of the base URL. `AIRTABLE_TABLE` is the table name or `tbl...` id.
+
+## Variables
+
+| Variable | Used by | Meaning |
+|---|---|---|
+| `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE` | Airtable tools | Credentials / location |
+| `AIRTABLE_TARGET_FIELD` | all Airtable tools | Field holding the target name (default `objname`; drive-sync default `Target Name`) |
+| `AIRTABLE_ATTACHMENT_FIELD` | all Airtable tools | Attachment field (default `HST Imaging`; drive-sync default `Attachments`) |
+| `AIRTABLE_ATTACHMENT_FIELD_ID` | hst-airtable | Optional `fld...` id for the upload URL |
+| `STAMPS_DIR` | HST tools | Folder of local stamp PNGs |
+| `DATAVERSE_URL` | hst-dataverse | Default `https://dataverse.harvard.edu` |
+| `DATAVERSE_API_TOKEN` | hst-dataverse | From your Dataverse account → API Token |
+| `DATAVERSE_DATASET_PID` | hst-dataverse | `doi:10.7910/DVN/XXXXXX` (a DOI URL also works) |
+| `DATAVERSE_DIRECTORY_LABEL` | hst-dataverse | Optional folder for new files |
+| `RCLONE_REMOTE`, `RCLONE_FOLDER`, `RCLONE_BIN` | drive-sync | rclone remote and Drive folder |

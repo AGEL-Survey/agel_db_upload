@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+docs/_build/
+# secrets and run artifacts
+.env
+*.env
+!example.env
+audit_logs/
+.sync_state.json
+sync_audit.csv
+catalog_snapshot*.csv

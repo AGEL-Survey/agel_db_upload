@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agel-db-upload"
+version = "0.1.0"
+description = "Automation scripts: sync files into Airtable attachment fields and Harvard Dataverse"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0", "python-dotenv>=1.0.1", "tqdm>=4.66.0",
+    "agel-data-compliance @ git+https://github.com/AGEL-Survey/AGEL_data_compliance.git",
+]
+
+[project.optional-dependencies]
+docs = ["sphinx>=7", "furo", "myst-parser"]
+dev = ["pytest"]
+
+[project.scripts]
+agel-upload-airtable = "agel_db_upload.hst_airtable:main"
+agel-upload-dataverse = "agel_db_upload.hst_dataverse:main"
+agel-upload-drive-sync = "agel_db_upload.drive_sync:main"
+agel-upload-diagnose = "agel_db_upload.diagnose:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
