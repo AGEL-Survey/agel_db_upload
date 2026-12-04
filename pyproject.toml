@@ -15,6 +15,10 @@ dependencies = [
     "agel-data-compliance @ git+https://github.com/AGEL-Survey/AGEL_data_compliance.git",
 ]
 
+[project.urls]
+Source = "https://github.com/AGEL-Survey/agel_db_upload"
+Documentation = "https://agel-db-upload.readthedocs.io/en/latest/"
+
 [project.optional-dependencies]
 docs = ["sphinx>=7", "sphinx-rtd-theme>=2", "myst-parser"]
 dev = ["pytest"]

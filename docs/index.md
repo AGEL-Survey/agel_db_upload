@@ -1,5 +1,7 @@
 # agel-db-upload
 
+Source code: <https://github.com/AGEL-Survey/agel_db_upload>
+
 Command-line tools for a research lab's data workflow.
 
 | Command | Purpose |

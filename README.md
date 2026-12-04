@@ -1,5 +1,7 @@
 # agel-db-upload
 
+[![Documentation Status](https://readthedocs.org/projects/agel-db-upload/badge/?version=latest)](https://agel-db-upload.readthedocs.io/en/latest/?badge=latest)
+
 Command-line tools for syncing lab files into Airtable and Harvard Dataverse.
 
 | Command | Purpose |
