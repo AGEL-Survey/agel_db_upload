@@ -18,7 +18,8 @@ Requires Python 3.9+. `rclone` is needed only for `agel-upload-drive-sync`.
    ```
    This also installs `agel-data-compliance` from GitHub (needs `git`). For a local checkout of it, run
    `pip install /path/to/AGEL_data_compliance` first.
-4. Verify:
+4. Optional, for the settings window: use a Python with a modern Tk (conda or python.org). The Python bundled with macOS has an old Tk; use `--no-gui` there.
+5. Verify:
    ```bash
    agel-upload-airtable --help
    ```

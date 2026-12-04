@@ -8,6 +8,8 @@ A file matches a record if its filename contains the record's Target Name (case-
 
 ## Step by step
 
+Every command below opens the [startup settings window](configuration.md) first, where you confirm the base, table, fields, rclone remote and folder, and dry-run/live. Add `--no-gui` to skip it.
+
 1. Install rclone (`brew install rclone`, `apt-get install rclone`, or from <https://rclone.org/downloads/>).
 2. Configure a Drive remote: run `rclone config`, choose `n` (new), name it `gdrive`, type *Google Drive*, accept defaults, authorize in the browser. Test with `rclone lsd gdrive:`.
 3. In Airtable, the table needs a unique `Target Name` text field and an `Attachments` attachment field.
@@ -23,6 +25,6 @@ A file matches a record if its filename contains the record's Target Name (case-
 
 ## Options
 
-`--dry-run`, `--verbose`, `--audit-csv PATH` (default `sync_audit.csv`), `--state-file PATH`, `--max-files N` (default 500), `--no-progress`.
+`--dry-run`, `--verbose`, `--audit-csv PATH` (default `sync_audit.csv`), `--state-file PATH`, `--max-files N` (default 500), `--no-progress`, `--compliance`, `--compliance-category`, `--no-gui`.
 
 The tool never deletes anything; it appends attachments and skips duplicate URLs. Airtable must be able to fetch the share link, so test a link in a private window.

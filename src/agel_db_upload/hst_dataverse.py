@@ -45,7 +45,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import compliance
+from . import compliance, gui
 from .hst_airtable import DATE_RE, load_env_file, scan_stamps  # shared helpers
 
 import requests
@@ -168,8 +168,10 @@ def main():
     ap.add_argument("--env-file", help="Settings file (default: .env or hst_upload.env in the current folder).")
     ap.add_argument("--audit-csv")
     compliance.add_arguments(ap)
+    gui.add_arguments(ap)
     args = ap.parse_args()
     load_env_file(args.env_file)
+    gui.startup(args, "HST stamps -> Dataverse", gui.DATAVERSE_FIELDS + gui.STAMPS_FIELD, ["DATAVERSE_API_TOKEN"], defaults=gui.HST_DEFAULTS)
 
     stamps_dir = Path(args.stamps_dir or os.getenv("STAMPS_DIR", "")).expanduser()
     server = os.getenv("DATAVERSE_URL", "https://dataverse.harvard.edu")

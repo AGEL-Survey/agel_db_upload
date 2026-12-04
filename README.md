@@ -24,4 +24,7 @@ Build locally: `pip install ".[docs]" && sphinx-build docs docs/_build/html`.
 Filenames are checked against the AGEL Data Guidelines (via `agel-data-compliance`) before upload;
 see `--compliance` in the docs.
 
+Each tool opens a settings window at startup so you can see (and change) the base, table, fields, folder and
+dry-run/live mode before anything runs; use `--no-gui` to skip it.
+
 Always run with `--dry-run` first; every run writes an audit CSV.

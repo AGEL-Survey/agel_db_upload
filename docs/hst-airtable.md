@@ -12,7 +12,9 @@
 
 ## Step by step
 
-1. Install and configure ([](installation.md), [](configuration.md)). Set `STAMPS_DIR`.
+Every command below opens the [startup settings window](configuration.md) first, where you confirm the base, table, fields, stamps folder, compliance mode and dry-run/live. Add `--no-gui` to skip it.
+
+1. Install and configure ([](installation.md), [](configuration.md)). Set `STAMPS_DIR` (or choose the folder in the window).
 2. **Offline dry run** (no token needed) against a CSV export of the table with columns `objname`, `record-id`, and the attachment field:
    ```bash
    agel-upload-airtable --dry-run --catalog-csv Parent_Catalogue.csv
@@ -42,6 +44,8 @@
 | `--only OBJ [OBJ...]` | Limit to these objnames |
 | `--audit-csv PATH` | Audit log path |
 | `--env-file PATH` | Settings file |
+| `--compliance`, `--compliance-category` | Filename checks, see [](compliance.md) |
+| `--no-gui` | Skip the startup settings window |
 
 ## Audit actions
 

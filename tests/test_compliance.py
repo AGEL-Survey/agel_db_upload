@@ -27,7 +27,7 @@ def test_ignored_files_are_logged_and_blocked(tmp_path, monkeypatch):
     (stamps / "AGEL000316-334804A_image_L3.tiff").write_bytes(b"x")
     (tmp_path / "cat.csv").write_text("objname,record-id,HST Imaging\nAGEL000316-334804A,recA,\n")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(sys, "argv", ["x", "--stamps-dir", str(stamps), "--catalog-csv", "cat.csv"])
+    monkeypatch.setattr(sys, "argv", ["x", "--stamps-dir", str(stamps), "--catalog-csv", "cat.csv", "--no-gui"])
     hst_airtable.main()
     rows = list(csv.DictReader(open(next((tmp_path / "audit_logs").glob("*.csv")))))
     bad = [r for r in rows if r["file"].endswith(".tiff")][0]

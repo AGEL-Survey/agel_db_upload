@@ -63,7 +63,7 @@ def load_env_file(explicit=None):
         sys.exit(f"--env-file not found: {explicit}")
     print("No .env or hst_upload.env found; using environment variables / command-line options only.")
 
-from . import compliance
+from . import compliance, gui
 
 try:
     from tqdm import tqdm
@@ -207,8 +207,10 @@ def main():
                     help="Audit log path (default: audit_logs/hst_upload_<table>_<dryrun|live>_<timestamp>.csv)")
     ap.add_argument("--env-file", help="Settings file (default: .env or hst_upload.env in the current folder).")
     compliance.add_arguments(ap)
+    gui.add_arguments(ap)
     args = ap.parse_args()
     load_env_file(args.env_file)
+    gui.startup(args, "HST stamps -> Airtable", gui.AIRTABLE_FIELDS + gui.STAMPS_FIELD, ["AIRTABLE_PAT"], defaults=gui.HST_DEFAULTS)
     if not args.stamps_dir:
         args.stamps_dir = os.getenv("STAMPS_DIR")
 

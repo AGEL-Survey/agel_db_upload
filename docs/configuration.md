@@ -30,3 +30,20 @@ then edit `.env`. Never commit it (it is git-ignored).
 | `DATAVERSE_DATASET_PID` | hst-dataverse | `doi:10.7910/DVN/XXXXXX` (a DOI URL also works) |
 | `DATAVERSE_DIRECTORY_LABEL` | hst-dataverse | Optional folder for new files |
 | `RCLONE_REMOTE`, `RCLONE_FOLDER`, `RCLONE_BIN` | drive-sync | rclone remote and Drive folder |
+
+## Startup settings window
+
+When you start `agel-upload-airtable`, `agel-upload-dataverse` or `agel-upload-drive-sync`, a window opens showing every non-secret setting that will be used, pre-filled from your env file (and any command-line options):
+
+- Airtable base ID, table, target field, attachment field (and field ID)
+- Stamps folder (with a Browse button), Dataverse server / dataset DOI / folder, or the rclone remote and folder
+- Filename compliance mode and category
+- A **Dry run** checkbox, with a green "DRY RUN" or red "LIVE" banner so it is obvious whether the run will write anything
+
+To open the window as a dry run, just add `--dry-run` (`agel-upload-airtable --dry-run`); the box is pre-ticked.
+
+Change anything for this run only (the env file is not modified), then click **Run dry run** / **Run LIVE**, or **Cancel** to stop without doing anything. API tokens are never shown or editable; the window only says whether each one is set.
+
+- `--no-gui` (or `AGEL_NO_GUI=1`) skips the window, for scripts and cron jobs.
+- With no display or no tkinter, the same summary is printed in the terminal and you answer `y/N`.
+- tkinter ships with python.org and conda Pythons. The Python bundled with macOS has an old Tk that can misbehave on recent macOS; use `--no-gui` there or a conda/python.org Python.

@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 from typing import Dict, List, Tuple, Optional
 from collections import defaultdict
 
-from . import compliance
+from . import compliance, gui
 
 import requests
 from dotenv import load_dotenv
@@ -211,7 +211,9 @@ def main():
     parser.add_argument("--no-progress", action="store_true", help="Disable progress bar.")
     parser.add_argument("--verbose", action="store_true", help="Print per-file status messages.")
     compliance.add_arguments(parser)
+    gui.add_arguments(parser)
     args = parser.parse_args()
+    gui.startup(args, "Google Drive -> Airtable", gui.AIRTABLE_FIELDS[:4] + gui.RCLONE_FIELDS, ["AIRTABLE_PAT"], defaults=gui.DRIVE_DEFAULTS)
 
     # --- Load config from env ---
     required_env = ["AIRTABLE_PAT", "AIRTABLE_BASE_ID", "AIRTABLE_TABLE", "RCLONE_REMOTE", "RCLONE_FOLDER"]
