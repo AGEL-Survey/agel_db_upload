@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-docs = ["sphinx>=7", "furo", "myst-parser"]
+docs = ["sphinx>=7", "sphinx-rtd-theme>=2", "myst-parser"]
 dev = ["pytest"]
 
 [project.scripts]
