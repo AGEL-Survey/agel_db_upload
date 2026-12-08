@@ -46,14 +46,17 @@ def _secret_status(keys):
     return [(k, bool((os.getenv(k) or "").strip())) for k in keys]
 
 
-def _console(title, fields, secrets, dry_run, mode, category, current):
+def _console(title, fields, secrets, dry_run, mode, category, current, note=None):
     print(f"\n=== {title} ===")
     for key, label, _, _ in fields:
         print(f"  {label:<42} {current[key] or '(empty)'}")
     for key, ok in secrets:
         print(f"  {key:<42} {'set (hidden)' if ok else 'NOT SET'}")
     print(f"  {'Run mode':<42} {'DRY RUN (no writes)' if dry_run else 'LIVE (will write changes)'}")
-    print(f"  {'Compliance':<42} {mode} / {category}")
+    if mode:
+        print(f"  {'Compliance':<42} {mode} / {category}")
+    if note:
+        print(f"  {note}")
     if not sys.stdin.isatty():
         return {**current, "dry_run": dry_run, "compliance": mode, "category": category}
     if input("Proceed with these settings? [y/N] ").strip().lower() != "y":
@@ -61,7 +64,7 @@ def _console(title, fields, secrets, dry_run, mode, category, current):
     return {**current, "dry_run": dry_run, "compliance": mode, "category": category}
 
 
-def confirm_settings(title, fields, secrets, dry_run, mode, category, auto_ok=False, defaults=None):
+def confirm_settings(title, fields, secrets, dry_run, mode, category, auto_ok=False, defaults=None, note=None):
     """Show the window; return a dict of values, or None if cancelled."""
     defaults = {**DEFAULTS, **(defaults or {})}
     current = {k: os.getenv(k) or defaults.get(k, "") for k, *_ in fields}
@@ -70,7 +73,7 @@ def confirm_settings(title, fields, secrets, dry_run, mode, category, auto_ok=Fa
         from tkinter import filedialog, ttk
         root = tk.Tk()
     except Exception:
-        return _console(title, fields, secrets, dry_run, mode, category, current)
+        return _console(title, fields, secrets, dry_run, mode, category, current, note)
 
     root.title(title)
     root.resizable(True, False)
@@ -103,15 +106,20 @@ def confirm_settings(title, fields, secrets, dry_run, mode, category, auto_ok=Fa
 
     ttk.Separator(frm).grid(row=row, column=0, columnspan=3, sticky="ew", pady=8)
     row += 1
-    ttk.Label(frm, text="Filename compliance").grid(row=row, column=0, sticky="w")
-    mode_v = tk.StringVar(value=mode)
-    ttk.Combobox(frm, textvariable=mode_v, values=compliance.MODES, state="readonly", width=12).grid(
-        row=row, column=1, sticky="w")
-    row += 1
-    ttk.Label(frm, text="Compliance category").grid(row=row, column=0, sticky="w", pady=2)
-    cat_v = tk.StringVar(value=category)
-    ttk.Entry(frm, textvariable=cat_v, width=24).grid(row=row, column=1, sticky="w")
-    row += 1
+    mode_v = tk.StringVar(value=mode or "")
+    cat_v = tk.StringVar(value=category or "")
+    if mode:
+        ttk.Label(frm, text="Filename compliance").grid(row=row, column=0, sticky="w")
+        ttk.Combobox(frm, textvariable=mode_v, values=compliance.MODES, state="readonly", width=12).grid(
+            row=row, column=1, sticky="w")
+        row += 1
+        ttk.Label(frm, text="Compliance category").grid(row=row, column=0, sticky="w", pady=2)
+        ttk.Entry(frm, textvariable=cat_v, width=24).grid(row=row, column=1, sticky="w")
+        row += 1
+
+    if note:
+        ttk.Label(frm, text=note, foreground="#c62828").grid(row=row, column=0, columnspan=3, sticky="w", pady=(8, 0))
+        row += 1
 
     dry_v = tk.BooleanVar(value=dry_run)
     ttk.Checkbutton(frm, text="Dry run (show what would happen; write nothing)", variable=dry_v).grid(
@@ -159,7 +167,7 @@ def confirm_settings(title, fields, secrets, dry_run, mode, category, auto_ok=Fa
     return result or None
 
 
-def startup(args, title, fields, secret_keys, defaults=None):
+def startup(args, title, fields, secret_keys, defaults=None, note=None):
     """Show the settings window (unless disabled) and apply the chosen values to os.environ / args."""
     if getattr(args, "no_gui", False) or os.getenv("AGEL_NO_GUI"):
         return
@@ -167,9 +175,9 @@ def startup(args, title, fields, secret_keys, defaults=None):
     if "STAMPS_DIR" in keys and getattr(args, "stamps_dir", None):
         os.environ["STAMPS_DIR"] = args.stamps_dir
     dry = bool(getattr(args, "dry_run", False) or getattr(args, "catalog_csv", None))
-    res = confirm_settings(title, fields, _secret_status(secret_keys), dry, args.compliance,
-                           args.compliance_category,
-                           auto_ok=bool(os.getenv("AGEL_GUI_AUTOOK")), defaults=defaults)
+    res = confirm_settings(title, fields, _secret_status(secret_keys), dry, getattr(args, "compliance", None),
+                           getattr(args, "compliance_category", None),
+                           auto_ok=bool(os.getenv("AGEL_GUI_AUTOOK")), defaults=defaults, note=note)
     if res is None:
         sys.exit("Cancelled; nothing was run.")
     for k in keys:

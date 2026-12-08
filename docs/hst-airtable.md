@@ -2,6 +2,13 @@
 
 `agel-upload-airtable` uploads PNGs straight from disk into an Airtable attachment field (no public URL required).
 
+```{warning}
+**Run with `--dry-run` first, every time.** Without the flag the run is **live** and changes real data.
+Read the audit CSV from the dry run and check everything over before running without the flag:
+
+    agel-upload-airtable --dry-run
+```
+
 ## How it works
 
 - Scans `STAMPS_DIR` (top level only) for files named `{objname}_{anything}.png`, where objname looks like `AGEL000316-334804A`.

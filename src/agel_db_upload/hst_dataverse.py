@@ -74,7 +74,8 @@ def md5(path: Path):
 class Dataverse:
     def __init__(self, server, token, pid, timeout=300):
         self.server, self.pid, self.timeout = server.rstrip("/"), pid, timeout
-        self.h = {"X-Dataverse-key": token} if token else {}
+        # Harvard Dataverse answers 403 to the default python-requests User-Agent
+        self.h = {"User-Agent": "agel-db-upload", **({"X-Dataverse-key": token} if token else {})}
         self.dataset_id = None
         self._last = 0.0
 

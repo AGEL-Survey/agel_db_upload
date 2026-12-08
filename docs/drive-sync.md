@@ -2,6 +2,13 @@
 
 `agel-upload-drive-sync` attaches Drive files to Airtable records by **filename matching**, using `rclone` for Drive access.
 
+```{warning}
+**Run with `--dry-run` first, every time.** Without the flag the run is **live** and changes real data.
+Read the audit CSV from the dry run and check everything over before running without the flag:
+
+    agel-upload-drive-sync --dry-run
+```
+
 ## How matching works
 
 A file matches a record if its filename contains the record's Target Name (case-insensitive). If `AGEL_014A` matches, the file also attaches to `AGEL_014B`, `AGEL_014C`, … (same name minus last character). Processed files are tracked in `.sync_state.json` so re-runs skip unchanged files.

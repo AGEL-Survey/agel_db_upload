@@ -29,15 +29,17 @@ then edit `.env`. Never commit it (it is git-ignored).
 | `DATAVERSE_API_TOKEN` | hst-dataverse | From your Dataverse account → API Token |
 | `DATAVERSE_DATASET_PID` | hst-dataverse | `doi:10.7910/DVN/XXXXXX` (a DOI URL also works) |
 | `DATAVERSE_DIRECTORY_LABEL` | hst-dataverse | Optional folder for new files |
+| `HST_DATA_DIR` | hst-dataset | Root of the local HST data tree |
+| `DATAVERSE_HST_DATASET_PID` | hst-dataset | DOI of the full HST dataset (it also uses the Dataverse URL and token) |
 | `RCLONE_REMOTE`, `RCLONE_FOLDER`, `RCLONE_BIN` | drive-sync | rclone remote and Drive folder |
 
 ## Startup settings window
 
-When you start `agel-upload-airtable`, `agel-upload-dataverse` or `agel-upload-drive-sync`, a window opens showing every non-secret setting that will be used, pre-filled from your env file (and any command-line options):
+When you start `agel-upload-airtable`, `agel-upload-dataverse`, `agel-upload-hst-dataset` or `agel-upload-drive-sync`, a window opens showing every non-secret setting that will be used, pre-filled from your env file (and any command-line options):
 
 - Airtable base ID, table, target field, attachment field (and field ID)
 - Stamps folder (with a Browse button), Dataverse server / dataset DOI / folder, or the rclone remote and folder
-- Filename compliance mode and category
+- Filename compliance mode and category (not used by `agel-upload-hst-dataset`)
 - A **Dry run** checkbox, with a green "DRY RUN" or red "LIVE" banner so it is obvious whether the run will write anything
 
 To open the window as a dry run, just add `--dry-run` (`agel-upload-airtable --dry-run`); the box is pre-ticked.

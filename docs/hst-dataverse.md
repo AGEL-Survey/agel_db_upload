@@ -2,6 +2,13 @@
 
 `agel-upload-dataverse` makes a Dataverse dataset hold exactly **one newest stamp per target**. All changes go into the dataset's **draft**; nothing is published.
 
+```{warning}
+**Run with `--dry-run` first, every time.** Without the flag the run is **live** and changes real data.
+Read the audit CSV from the dry run and check everything over before running without the flag:
+
+    agel-upload-dataverse --dry-run
+```
+
 ## Per-target decisions
 
 | Situation | Action |
