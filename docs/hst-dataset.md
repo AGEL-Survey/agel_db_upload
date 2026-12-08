@@ -14,6 +14,8 @@ Read the audit CSV from the dry run and check everything over before running wit
 * `README.txt` at the top of `HST_DATA_DIR`
 * for each target folder: `README.md`, `pipeline_config.yaml`, and the `.fits`, `.h5` and `.png` files under `HST/`
 
+Raw exposures (`*_flt.fits`, `*_flc.fits`, `*_raw.fits`) are **not** uploaded.
+
 Hidden files, `temp/` folders and other files are left out and listed in the audit log as `EXCLUDED`.
 
 The newest stamp of each target in `STAMPS_DIR` is copied into `{target}/HST/`, and older stamp copies there are removed.

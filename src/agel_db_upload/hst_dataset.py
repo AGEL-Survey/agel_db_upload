@@ -5,7 +5,7 @@ Mirror the local HST data tree into the "AGEL HST Observations" Dataverse datase
 Local (HST_DATA_DIR)                         Dataverse
   README.txt                             ->  README.txt
   {obj}/README.md, pipeline_config.yaml  ->  same folders ('+' in a folder name becomes '_')
-  {obj}/HST/...                          ->  same folders
+  {obj}/HST/...                          ->  same folders (raw *_flt / *_flc exposures are left out)
 
 First, the newest postage stamp of each target (from STAMPS_DIR) is copied into {obj}/HST/.
 
@@ -41,6 +41,7 @@ from .hst_dataverse import DVError, Dataverse, carry_meta, md5, now
 TARGET_RE = re.compile(r"^AGEL\d{6}[+-]\d{6}[A-Z]?$")
 TARGET_FILES = ("README.md", "pipeline_config.yaml")   # besides everything under HST/
 DATA_SUFFIXES = (".fits", ".h5", ".png")
+RAW_RE = re.compile(r"_(flt|flc|raw)\.fits$", re.IGNORECASE)   # raw exposures stay local (they are on MAST)
 
 
 def is_stamp_copy(name, obj):
@@ -119,6 +120,7 @@ def build_manifest(data_dir, stamp_plan, only=None):
                 if f.startswith(".") or p in old or p == dest:   # the stamp is added once, below
                     continue
                 in_hst = parts[0] == "HST" and "temp" not in parts and p.suffix.lower() in DATA_SUFFIXES
+                in_hst = in_hst and not RAW_RE.search(f)
                 if in_hst or (len(parts) == 1 and f in TARGET_FILES):
                     add("/".join((obj,) + parts[:-1]), p)
                 else:
