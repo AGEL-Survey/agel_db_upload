@@ -29,7 +29,8 @@ then edit `.env`. Never commit it (it is git-ignored).
 | `DATAVERSE_API_TOKEN` | hst-dataverse | From your Dataverse account → API Token |
 | `DATAVERSE_DATASET_PID` | hst-dataverse | `doi:10.7910/DVN/XXXXXX` (a DOI URL also works) |
 | `DATAVERSE_DIRECTORY_LABEL` | hst-dataverse | Optional folder for new files |
-| `HST_DATA_DIR` | hst-dataset | Root of the local HST data tree |
+| `HST_BUNDLES_DIR` | hst-dataset | Folder of per-target bundles to upload |
+| `HST_DATA_DIR` | hst-dataset (`--stamps-only`) | Root of the local HST data tree |
 | `DATAVERSE_HST_DATASET_PID` | hst-dataset | DOI of the full HST dataset (it also uses the Dataverse URL and token) |
 | `RCLONE_REMOTE`, `RCLONE_FOLDER`, `RCLONE_BIN` | drive-sync | rclone remote and Drive folder |
 

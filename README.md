@@ -8,7 +8,7 @@ Command-line tools for syncing lab files into Airtable and Harvard Dataverse.
 |---|---|
 | `agel-upload-airtable` | Upload newest local HST postage stamp per target to an Airtable attachment field |
 | `agel-upload-dataverse` | Keep one newest stamp per target in a Dataverse dataset (draft only) |
-| `agel-upload-hst-dataset` | Mirror the full local HST data tree into a Dataverse dataset (draft only) |
+| `agel-upload-hst-dataset` | Upload the per-target HST bundles to a Dataverse dataset (draft only) |
 | `agel-upload-drive-sync` | Attach Google Drive files (via rclone) to Airtable records by filename |
 | `agel-upload-diagnose` | Diagnose failing Airtable writes (changes no data) |
 
